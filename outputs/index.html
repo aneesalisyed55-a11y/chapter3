@@ -675,6 +675,54 @@
       @media (max-width:620px){ #missions{padding:28px 18px 24px;border-radius:20px} }
       @media (prefers-reduced-motion:reduce){ h2.kw,.hub-box{transition:none !important} h2.kw:hover{transform:none} }
     </style>
+    <style>
+      /* ===== How to Unlock Chapter 3 — Locations page section styling ===== */
+      /* Same section CSS as the GTA 6 Chapter 3 Locations page, scoped to this section only */
+      #how-to-unlock-chapter-3 .ph-tag{
+        display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
+        letter-spacing:.07em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);
+        border:1px dashed var(--teal);border-radius:999px;padding:5px 11px;
+      }
+      #how-to-unlock-chapter-3 .what-card{
+        margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:26px 28px;box-shadow:var(--shadow);
+      }
+      html[data-theme="light"] #how-to-unlock-chapter-3 .what-card{background:linear-gradient(180deg,#ffffff,#f7f8fa)}
+      #how-to-unlock-chapter-3 .what-card p{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.65;max-width:78ch}
+      #how-to-unlock-chapter-3 .what-card p:first-of-type{margin-top:14px}
+      @media (max-width:620px){ #how-to-unlock-chapter-3 .what-card{padding:22px 20px} }
+    </style>
+    <style>
+      /* ===== Locations view (second view inside this homepage artifact) ===== */
+      /* Same section styling as the separate Locations page, scoped to this view only */
+      #locations-view[hidden]{display:none !important}
+      .loc-toolbar{
+        display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;
+        padding:22px 2px 2px;
+      }
+      .loc-back{
+        display:inline-flex;align-items:center;gap:8px;min-height:44px;
+        font-weight:700;font-size:15px;text-decoration:none;color:var(--accent);
+        border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;background:var(--card);
+      }
+      .loc-back:hover{border-color:var(--accent)}
+      .loc-label{
+        margin:0;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+      }
+      #locations-view .ph-tag{
+        display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
+        letter-spacing:.07em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);
+        border:1px dashed var(--teal);border-radius:999px;padding:5px 11px;
+      }
+      #locations-view .what-card{
+        margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:26px 28px;box-shadow:var(--shadow);
+      }
+      html[data-theme="light"] #locations-view .what-card{background:linear-gradient(180deg,#ffffff,#f7f8fa)}
+      #locations-view .what-card p{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.65;max-width:78ch}
+      #locations-view .what-card p:first-of-type{margin-top:14px}
+      @media (max-width:620px){ #locations-view .what-card{padding:22px 20px} }
+    </style>
   </head>
   <body>
     <div id="progressBar" aria-hidden="true"></div>
@@ -683,11 +731,11 @@
         <a class="brand" href="#top"><span class="brand-tile" aria-hidden="true">G6</span><span class="brand-word">GTA 6 <em>CHAPTER 3</em></span></a>
         <nav class="main" aria-label="Main">
           <a href="#top">Home Page</a>
-          <a href="#missions">Missions</a>
-          <a href="#guides">Guides</a>
-          <a href="#locations">Locations</a>
-          <a href="#rewards">Rewards</a>
-          <a href="#answers">Answers</a>
+          <a href="#what-is">What Is</a>
+          <a href="#checklist">Before You Finish</a>
+          <a href="#faqs">FAQs</a>
+          <a href="#hub">Guides</a>
+          <a href="#locations" data-locations-link>Locations</a>
         </nav>
         <div class="bar-actions">
           <a class="icon-btn" href="#search" aria-label="Search this page">
@@ -708,16 +756,16 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="hero-eyebrow">★ Fan guide · Design preview</span>
-            <h1>GTA 6.<br /><span class="h-accent">Chapter 3.</span></h1>
-            <p>Layout preview for the Chapter 3 guide — the mission list, walkthrough, locations and rewards sections are in place below, and verified content is added to them section by section.</p>
+            <h1>GTA 6<br /><span class="h-accent">Chapter 3</span></h1>
+            <p>The overview for GTA 6 Chapter 3 — what the chapter is, how long it runs, how it compares with Chapter 2, and what to do in chapter 3 before you finish it. Verified content is added section by section.</p>
             <div class="hero-cta">
-              <a class="btn-accent" href="#missions">Mission list <span aria-hidden="true">→</span></a>
-              <a class="hero-link" href="#hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Walkthrough</a>
+              <a class="btn-accent" href="#what-is">What is Chapter 3 <span aria-hidden="true">→</span></a>
+              <a class="hero-link" href="#checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Before you finish</a>
               <a class="hero-link" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</a>
             </div>
             <span class="status-pill"><span class="dot"></span>Design preview · Verified content is added section by section</span>
             <div class="hero-stats" aria-label="Guide contents at a glance">
-              <div><b>—</b><span>Missions</span></div>
+              <div><b>—</b><span>Sections</span></div>
               <div><b>—</b><span>Guides</span></div>
               <div><b>—</b><span>Map places</span></div>
             </div>
@@ -772,13 +820,76 @@
 
       <!-- QUICK NAV -->
       <nav class="quick-nav" aria-label="On this page">
-        <a href="#missions"><span class="qn-dot"></span>Mission List</a>
-        <a href="#walkthrough"><span class="qn-dot"></span>Walkthrough</a>
-        <a href="#locations"><span class="qn-dot"></span>Locations</a>
-        <a href="#rewards"><span class="qn-dot"></span>Rewards</a>
-        <a href="#answers"><span class="qn-dot"></span>Answers</a>
-        <a href="#videos"><span class="qn-dot"></span>Videos</a>
+        <a href="#what-is"><span class="qn-dot"></span>What Is Chapter 3</a>
+        <a href="#how-long"><span class="qn-dot"></span>How Long</a>
+        <a href="#checklist"><span class="qn-dot"></span>Before You Finish</a>
+        <a href="#faqs"><span class="qn-dot"></span>FAQs</a>
+        <a href="#hub"><span class="qn-dot"></span>Guide Hub</a>
+        <a href="#side-activities"><span class="qn-dot"></span>Side Activities</a>
       </nav>
+
+      <!-- GUIDE HUB -->
+      <section class="block" id="hub">
+        <div class="sec-head">
+          <h2>Your Chapter 3 Toolkit</h2>
+          <p>Six groups, arranged by where you are in the chapter: start here, then the walkthrough, then money and rewards, then the push to 100%.</p>
+        </div>
+        <div class="hub-grid">
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4c4-2 8 2 16 0v10c-8 2-12-2-16 0"/></svg>Getting started</h3>
+            <ul>
+              <li><a href="#how-to-unlock-chapter-3">How to unlock Chapter 3 <span class="arr">→</span></a></li>
+              <li><a href="#hub">What to do before Chapter 3 <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Missables to clear first <span class="arr">→</span></a></li>
+              <li><a href="#locations" data-locations-link>Chapter 3 map and locations <span class="arr">→</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Walkthrough</h3>
+            <ul>
+              <li><a href="#hub">Mission list <span class="arr">→</span></a></li>
+              <li><a href="#hub">Walkthrough, mission by mission <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Last mission and finale <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Choices and outcomes <span class="pending">guide — to be added</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>Rewards and trophies</h3>
+            <ul>
+              <li><a href="#hub">Chapter 3 rewards <span class="arr">→</span></a></li>
+              <li><a href="#hub">Trophy list <span class="arr">→</span></a></li>
+              <li><a href="#hub">Missables <span class="arr">→</span></a></li>
+              <li><a href="#hub">Payouts per mission <span class="pending">figures — to be verified</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Locations and garage</h3>
+            <ul>
+              <li><a href="#locations" data-locations-link>Laptop password and La Perle garage</a></li>
+              <li><a href="#locations" data-locations-link>Gym — Bayside</a></li>
+              <li><a href="#locations" data-locations-link>Cars and the garage</a></li>
+              <li><a href="#locations" data-locations-link>All Chapter 3 locations <span class="arr">→</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Characters</h3>
+            <ul>
+              <li><a href="#hub">Jason in Chapter 3 <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Lucia in Chapter 3 <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Who you meet in this chapter <span class="pending">guide — to be added</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Quick answers</h3>
+            <ul>
+              <li><a href="#how-to-unlock-chapter-3">How to unlock Chapter 3 <span class="arr">→</span></a></li>
+              <li><a href="#faqs">Where the secret garage is <span class="arr">→</span></a></li>
+              <li><a href="#faqs">What can be missed <span class="arr">→</span></a></li>
+              <li><a href="#faqs">All quick answers <span class="arr">→</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <!-- MAP -->
       <section class="block" id="map" style="padding-top:38px">
@@ -818,10 +929,49 @@
         </div>
       </section>
 
+      <!-- HOW TO UNLOCK CHAPTER 3 -->
+      <section class="block" id="how-to-unlock-chapter-3">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">03</p>
+            <h2>How to Unlock Chapter 3 in GTA 6?</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card" data-searchable>
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder — how Chapter 3 in GTA 6 is unlocked will be answered here once it is verified. No unlock steps are given until then, so this card only holds the space for that answer.</p>
+        </div>
+      </section>
+
+      <!-- WHAT TO DO BEFORE FINISHING -->
+      <section class="block" id="checklist">
+        <div class="sec-head">
+          <h2>GTA 6: Everything You Should Do Before Finishing Chapter 3</h2>
+          <p>A short overview summary of what to do in chapter 3 gta 6 before the chapter ends. The full detail for each part lives in the linked guides, so it is not repeated here.</p>
+        </div>
+        <div class="list-rows">
+          <a class="list-row" href="#hub" data-searchable><span>Mission and walkthrough guides</span><span class="pending">in the guide hub</span><span class="arr">→</span></a>
+          <a class="list-row" href="#map" data-searchable><span>Places worth seeing before the end</span><span class="pending">interactive map</span><span class="arr">→</span></a>
+          <a class="list-row" href="#hub" data-searchable><span>Rewards, trophies and missables</span><span class="pending">in the guide hub</span><span class="arr">→</span></a>
+        </div>
+      </section>
+
+      <!-- HOW LONG -->
+      <section class="block" id="how-long">
+        <div class="sec-head kw-head">
+          <h2>How Long Is Chapter 3 in GTA 6?</h2>
+          <span class="soon"><span class="dot"></span>Coming soon</span>
+        </div>
+        <div class="what-card" data-searchable>
+          <p>Placeholder — how long Chapter 3 in GTA 6 takes to finish will be answered here once it is verified. No playtime figure is given until then, so this card only holds the space for that answer.</p>
+        </div>
+      </section>
+
       <!-- WHAT IS GTA 6 CHAPTER 3 -->
       <section class="block" id="what-is">
         <div class="sec-head kw-head">
-          <h2>What is GTA 6 Chapter 3</h2>
+          <h2>What is Chapter 3 in GTA 6</h2>
           <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
         <div class="what-card">
@@ -829,332 +979,239 @@
         </div>
       </section>
 
-      <!-- GUIDE HUB -->
-      <section class="block" id="hub">
-        <div class="sec-head">
-          <h2>Guide hub</h2>
-          <p>Six groups, arranged by where you are in the chapter: start here, then the walkthrough, then money and rewards, then the push to 100%.</p>
-        </div>
-        <div class="hub-grid">
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4c4-2 8 2 16 0v10c-8 2-12-2-16 0"/></svg>Getting started</h3>
-            <ul>
-              <li><a href="#missions">How to unlock Chapter 3 <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#missions">What to do before Chapter 3 <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#rewards">Missables to clear first <span class="arr">→</span></a></li>
-              <li><a href="#map">Chapter 3 map and locations <span class="arr">→</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Walkthrough</h3>
-            <ul>
-              <li><a href="#missions">Mission list <span class="arr">→</span></a></li>
-              <li><a href="#missions">Walkthrough, mission by mission <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#missions">Last mission and finale <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#missions">Choices and outcomes <span class="pending">guide — to be added</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>Rewards and trophies</h3>
-            <ul>
-              <li><a href="#rewards">Chapter 3 rewards <span class="arr">→</span></a></li>
-              <li><a href="#rewards">Trophy list <span class="arr">→</span></a></li>
-              <li><a href="#rewards">Missables <span class="arr">→</span></a></li>
-              <li><a href="#rewards">Payouts per mission <span class="pending">figures — to be verified</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Locations and garage</h3>
-            <ul>
-              <li><a href="#locations">Laptop password and La Perle garage <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#locations">Gym — Bayside <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#locations">Cars and the garage <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#locations">All Chapter 3 locations <span class="arr">→</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Characters</h3>
-            <ul>
-              <li><a href="#guides">Jason in Chapter 3 <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#guides">Lucia in Chapter 3 <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#guides">Who you meet in this chapter <span class="pending">guide — to be added</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Quick answers</h3>
-            <ul>
-              <li><a href="#answers">How to unlock Chapter 3 <span class="arr">→</span></a></li>
-              <li><a href="#answers">Where the secret garage is <span class="arr">→</span></a></li>
-              <li><a href="#answers">What can be missed <span class="arr">→</span></a></li>
-              <li><a href="#answers">All quick answers <span class="arr">→</span></a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- MISSION LIST — keyword headings only -->
-      <section class="block" id="missions">
+      <!-- HOW MANY CHAPTERS -->
+      <section class="block" id="how-many-chapters">
         <div class="sec-head kw-head">
-          <h2>Mission List</h2>
+          <h2>How many chapters are in GTA 6?</h2>
           <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
-        <div class="route-strip" aria-hidden="true">
-          <svg viewBox="0 0 1120 72" fill="none" focusable="false">
-            <line x1="4" y1="46" x2="76" y2="40" stroke="#3ec6d3" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M76 40 C 240 18, 400 54, 560 34 C 720 14, 880 48, 1044 30" stroke="#f5b8cd" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1.5 9" opacity=".85"/>
-            <line x1="1044" y1="30" x2="1116" y2="38" stroke="#3ec6d3" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="76" cy="40" r="4" fill="#f2709c"/>
-            <circle cx="1044" cy="30" r="4" fill="#f5a623"/>
-            <g transform="translate(288 2)">
-              <path d="M12 1a8.5 8.5 0 0 0-8.5 8.5C3.5 15.9 12 25 12 25s8.5-9.1 8.5-15.5A8.5 8.5 0 0 0 12 1z" fill="#f0437f" stroke="#ffd7e6" stroke-width="1.6"/>
-              <circle cx="12" cy="9.5" r="3.4" fill="#fff"/>
-            </g>
-            <g transform="translate(606 6) scale(.82)">
-              <path d="M12 1a8.5 8.5 0 0 0-8.5 8.5C3.5 15.9 12 25 12 25s8.5-9.1 8.5-15.5A8.5 8.5 0 0 0 12 1z" fill="#3ec6d3" stroke="#d8f7fa" stroke-width="1.6"/>
-              <circle cx="12" cy="9.5" r="3.4" fill="#fff"/>
-            </g>
-            <g transform="translate(898 14)">
-              <rect x="1" y="1" width="15" height="15" rx="2.5" transform="rotate(45 8.5 8.5)" fill="#f5a623" stroke="#ffe3ae" stroke-width="1.6"/>
-              <circle cx="8.5" cy="8.5" r="2.6" fill="#fff"/>
-            </g>
-          </svg>
-        </div>
-        <div class="kw-list">
-          <h2 class="kw" data-searchable>gta 6 chapter 3 mission</h2>
-          <h2 class="kw" data-searchable>chapter 3 gta 6 missions</h2>
-          <h2 class="kw" data-searchable>chapter 3 missions</h2>
-          <h2 class="kw" data-searchable>gta chapter 3 missions</h2>
-          <h2 class="kw" data-searchable>gta chapter 3 mission list</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 mission list</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 missions</h2>
-          <h2 class="kw" data-searchable>chapter 3 mission list</h2>
-          <h2 class="kw" data-searchable>chapter 3 mission list gta 6</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 all missions</h2>
-          <h2 class="kw" data-searchable>gta 6 missions list chapter 3</h2>
-          <h2 class="kw" data-searchable>how many missions chapter 3 gta 6</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 how many missions</h2>
-          <h2 class="kw" data-searchable>how many missions in chapter 3 gta 6</h2>
-          <h2 class="kw" data-searchable>missions in gta 6 chapter 3</h2>
-          <h2 class="kw" data-searchable>gta 6 how many missions in chapter 3</h2>
+        <div class="what-card" data-searchable>
+          <p>Placeholder — the chapter count for GTA 6 will be stated here once it is verified. Until then, this card only holds the space for that answer.</p>
         </div>
       </section>
 
-      <!-- WALKTHROUGH — keyword headings only -->
-      <section class="block" id="walkthrough">
+      <!-- ALL CHAPTER 3 CHARACTERS -->
+      <section class="block" id="characters">
         <div class="sec-head kw-head">
-          <p class="sec-num" style="margin:0">Walkthrough</p>
+          <h2>All Chapter 3 Characters in GTA 6</h2>
           <span class="soon"><span class="dot"></span>Coming soon</span>
-        </div>
-        <div class="kw-list">
-          <h2 class="kw" data-searchable>gta 6 chapter 3 walkthrough</h2>
-          <h2 class="kw" data-searchable>how to get to chapter 3 gta 6</h2>
-        </div>
-      </section>
-
-      <!-- LAST / FINAL MISSION — keyword headings only -->
-      <section class="block" id="final-mission">
-        <div class="sec-head kw-head">
-          <p class="sec-num" style="margin:0">Last / Final Mission</p>
-          <span class="soon"><span class="dot"></span>Coming soon</span>
-        </div>
-        <div class="kw-list">
-          <h2 class="kw" data-searchable>gta 6 last chapter 3 mission</h2>
-          <h2 class="kw" data-searchable>gta 6 last mission in chapter 3</h2>
-          <h2 class="kw" data-searchable>what is the last chapter 3 mission gta 6</h2>
-          <h2 class="kw" data-searchable>what is the last mission of chapter 3 gta 6</h2>
-          <h2 class="kw" data-searchable>what is the last mission of chapter 3</h2>
-          <h2 class="kw" data-searchable>last mission of chapter 3</h2>
-          <h2 class="kw" data-searchable>last mission of chapter 3 gta 6</h2>
-          <h2 class="kw" data-searchable>chapter 3 final mission gta 6</h2>
-        </div>
-      </section>
-
-      <!-- 01 GUIDES -->
-      <section class="block" id="guides">
-        <div class="sec-head">
-          <p class="sec-num">01 / Guides</p>
-          <div class="sec-head-row">
-            <h2>Guides &amp; reference</h2>
-            <a class="all-link" href="#guides">All guides <span aria-hidden="true">↗</span></a>
-          </div>
-          <p>Chapter 3 guides and reference pieces. Cards below are layout placeholders — titles and text are added as each guide is written and verified.</p>
-        </div>
-        <div class="card-grid">
-          <article class="art-card" data-searchable>
-            <div class="art-thumb"><span>Image — placeholder</span></div>
-            <div class="art-body">
-              <h3>Guide title — placeholder</h3>
-              <p>Guide summary — placeholder. Two lines of summary text will sit here once the guide is written.</p>
-              <a class="read" href="#guides">Read the guide <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="art-card" data-searchable>
-            <div class="art-thumb"><span>Image — placeholder</span></div>
-            <div class="art-body">
-              <h3>Guide title — placeholder</h3>
-              <p>Guide summary — placeholder. Two lines of summary text will sit here once the guide is written.</p>
-              <a class="read" href="#guides">Read the guide <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="art-card" data-searchable>
-            <div class="art-thumb"><span>Image — placeholder</span></div>
-            <div class="art-body">
-              <h3>Guide title — placeholder</h3>
-              <p>Guide summary — placeholder. Two lines of summary text will sit here once the guide is written.</p>
-              <a class="read" href="#guides">Read the guide <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
         </div>
         <div class="list-rows">
-          <a class="list-row" href="#guides" data-searchable><span>More Chapter 3 guides</span><span class="pending">titles — to be added</span><span class="arr">↗</span></a>
-          <a class="list-row" href="#guides" data-searchable><span>Reference and checklists</span><span class="pending">titles — to be added</span><span class="arr">↗</span></a>
-          <a class="list-row" href="#guides" data-searchable><span>News and updates</span><span class="pending">items — to be added</span><span class="arr">↗</span></a>
+          <a class="list-row" href="#hub" data-searchable><span>Characters guide</span><span class="pending">guide — to be added</span><span class="arr">→</span></a>
         </div>
       </section>
 
-      <!-- 02 ANSWERS -->
-      <section class="block" id="answers">
+      <!-- IS CHAPTER 3 GOOD -->
+      <section class="block" id="is-it-good">
+        <div class="sec-head kw-head">
+          <h2>Is Chapter 3 good in GTA 6?</h2>
+          <span class="soon"><span class="dot"></span>Coming soon</span>
+        </div>
+        <div class="what-card" data-searchable>
+          <p>Placeholder — a fair verdict on Chapter 3 in GTA 6 will be written here once the chapter can be judged on verified detail. This card only holds the space for that verdict.</p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 VS CHAPTER 2 -->
+      <section class="block" id="vs-chapter-2">
+        <div class="sec-head kw-head">
+          <h2>GTA 6 Chapter 3 vs Chapter 2</h2>
+          <span class="soon"><span class="dot"></span>Coming soon</span>
+        </div>
+        <div class="what-card" data-searchable>
+          <p>Placeholder — the side-by-side look at GTA 6 Chapter 3 vs Chapter 2 will be added here once both chapters can be compared on verified detail. This card only holds the space for that comparison.</p>
+        </div>
+      </section>
+
+      <!-- SIDE ACTIVITIES -->
+      <section class="block" id="side-activities">
         <div class="sec-head">
-          <p class="sec-num">02 / Answers</p>
-          <div class="sec-head-row">
-            <h2>Answers</h2>
-            <a class="all-link" href="#answers">All answers <span aria-hidden="true">↗</span></a>
-          </div>
-          <p>Quick answers, with the details one click away. Answer text is a placeholder until each answer is verified.</p>
+          <h2>GTA 6: Other side activities</h2>
+          <p>Other side activities around GTA 6 Chapter 3, gathered in one place — each guide below is added as the activity is verified.</p>
         </div>
-        <div class="answers-grid">
-          <div class="answer" data-searchable>
-            <h3>How do you unlock Chapter 3?</h3>
-            <p>Answer — placeholder. The short answer will sit here, with the full explanation one click away.</p>
-            <a class="read" href="#answers">Read the full answer <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="answer" data-searchable>
-            <h3>Where is the secret garage?</h3>
-            <p>Answer — placeholder. The short answer will sit here, with the full explanation one click away.</p>
-            <a class="read" href="#answers">Read the full answer <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="answer" data-searchable>
-            <h3>What can you miss in Chapter 3?</h3>
-            <p>Answer — placeholder. The short answer will sit here, with the full explanation one click away.</p>
-            <a class="read" href="#answers">Read the full answer <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="answer" data-searchable>
-            <h3>What should you do before Chapter 3 starts?</h3>
-            <p>Answer — placeholder. The short answer will sit here, with the full explanation one click away.</p>
-            <a class="read" href="#answers">Read the full answer <span aria-hidden="true">→</span></a>
-          </div>
+        <div class="list-rows">
+          <a class="list-row" href="#hub" data-searchable><span>Side activities overview</span><span class="pending">guide — to be added</span><span class="arr">→</span></a>
+          <a class="list-row" href="#map" data-searchable><span>Where activities sit on the map</span><span class="pending">interactive map</span><span class="arr">→</span></a>
         </div>
+        <div class="no-results" id="noResults">Nothing on this page matches that search yet. Try "Chapter 3", "map" or "FAQs".</div>
       </section>
 
-      <!-- 03 LOCATIONS — keyword headings only -->
-      <section class="block" id="locations">
+      <!-- FAQS -->
+      <section class="block" id="faqs">
         <div class="sec-head kw-head">
-          <p class="sec-num" style="margin:0">03 / Locations</p>
+          <h2>GTA 6 Chapter 3 FAQs</h2>
           <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
-        <div class="kw-list">
-          <h2 class="kw" data-searchable>gta 6 chapter 3 map</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 locations</h2>
-          <h2 class="kw" data-searchable>chapter 3 gta 6 gym</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 gym</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 garage</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 car</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 laptop</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 heist</h2>
+        <div class="what-card" data-searchable>
+          <p>Placeholder — frequently asked questions about GTA 6 Chapter 3 will be answered here, one short answer at a time, as each is verified. This card only holds the space for those answers.</p>
         </div>
       </section>
 
-      <!-- OVERVIEW / WHAT TO DO — keyword headings only -->
-      <section class="block" id="overview">
-        <div class="sec-head kw-head">
-          <p class="sec-num" style="margin:0">Overview / What to Do</p>
-          <span class="soon"><span class="dot"></span>Coming soon</span>
-        </div>
-        <div class="kw-list">
-          <h2 class="kw" data-searchable>gta 6 chapter 3</h2>
-          <h2 class="kw" data-searchable>gta 6 what to do in chapter 3</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 what to do</h2>
-          <h2 class="kw" data-searchable>what to do in chapter 3 gta 6</h2>
-        </div>
-      </section>
-
-      <!-- BEFORE CHAPTER 3 — keyword headings only -->
-      <section class="block" id="before">
-        <div class="sec-head kw-head">
-          <p class="sec-num" style="margin:0">Before Chapter 3</p>
-          <span class="soon"><span class="dot"></span>Coming soon</span>
-        </div>
-        <div class="kw-list">
-          <h2 class="kw" data-searchable>gta 6 before chapter 3</h2>
-          <h2 class="kw" data-searchable>gta 6 what to do before chapter 3</h2>
-          <h2 class="kw" data-searchable>gta 6 things to do before chapter 3</h2>
-        </div>
-      </section>
-
-      <!-- 04 REWARDS — keyword headings only -->
-      <section class="block" id="rewards">
-        <div class="sec-head kw-head">
-          <p class="sec-num" style="margin:0">04 / Rewards</p>
-          <span class="soon"><span class="dot"></span>Coming soon</span>
-        </div>
-        <div class="kw-list">
-          <h2 class="kw" data-searchable>gta 6 chapter 3 rewards</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 trophy</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 missables</h2>
-          <h2 class="kw" data-searchable>gta 6 chapter 3 trophy list</h2>
-          <h2 class="kw" data-searchable>gta 6 laptop password chapter 3</h2>
-          <h2 class="kw" data-searchable>how to unlock chapter 3 gta 6</h2>
-        </div>
-        <div class="no-results" id="noResults">Nothing on this page matches that search yet. Try “garage”, “gym”, “trophy” or “map”.</div>
-      </section>
-
-      <!-- 05 VIDEOS -->
-      <section class="block" id="videos">
-        <div class="sec-head">
-          <p class="sec-num">05 / Videos</p>
-          <h2>Videos</h2>
-          <p>Chapter 3 video walkthroughs will sit here — the row below is a placeholder for the embeds.</p>
-        </div>
-        <div class="video-row">
-          <div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vtag">Video — placeholder</span></div>
-          <div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vtag">Video — placeholder</span></div>
-          <div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vtag">Video — placeholder</span></div>
-        </div>
-      </section>
-
-      <!-- CTA BAND -->
-      <div class="cta-band">
-        <div>
-          <h2>Ready when the chapter is.</h2>
-          <p>The layout is set — hero, map, guide hub and every section in its place. Verified Chapter 3 content drops into these slots as it is confirmed.</p>
-        </div>
-        <a class="btn-accent" href="#missions">Go to the mission list <span aria-hidden="true">→</span></a>
-      </div>
     </main>
+
+    <!-- LOCATIONS VIEW — second view inside this same homepage artifact.
+         Headings and placeholder bodies are exactly those of the separate
+         Locations page (9 headings, placeholder text only). -->
+    <div id="locations-view" class="wrap" hidden>
+      <div class="loc-toolbar">
+        <a class="loc-back" href="#top" data-home-link><span aria-hidden="true">←</span> Back to Home Page</a>
+        <p class="loc-label">Locations</p>
+      </div>
+
+      <section class="block" id="loc-s1">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">01</p>
+            <h2>Visit the gun shops in GTA 6</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <section class="block" id="loc-s2">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">02</p>
+            <h2>Pfister Growler location in GTA 6</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <section class="block" id="loc-s3">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">03</p>
+            <h2>The Laptop Code</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <section class="block" id="loc-s4">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">04</p>
+            <h2>Growler Garage and Laptop Password</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <section class="block" id="loc-s5">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">05</p>
+            <h2>Vanessa's Growler (Laptop Password)</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <section class="block" id="loc-s6">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">06</p>
+            <h2>The Free Growler</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <section class="block" id="loc-s7">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">07</p>
+            <h2>The Free Growler Garage</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <section class="block" id="loc-s10">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">10</p>
+            <h2>Bayside Safe House</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <section class="block" id="loc-s11">
+        <div class="sec-head kw-head">
+          <div>
+            <p class="sec-num">11</p>
+            <h2>Unlock the Bayside safehouse</h2>
+          </div>
+          <span class="soon"><span class="dot"></span>Placeholder text</span>
+        </div>
+        <div class="what-card">
+          <span class="ph-tag">Placeholder — dummy text only</span>
+          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
+        </div>
+      </section>
+
+      <div class="loc-toolbar" style="padding-top:34px">
+        <a class="loc-back" href="#top" data-home-link><span aria-hidden="true">←</span> Back to Home Page</a>
+      </div>
+    </div>
 
     <footer class="site">
       <div class="wrap">
         <div class="foot-grid">
           <div>
             <span class="fbrand">GTA 6 <em>CHAPTER 3</em></span>
-            <p>An unofficial fan guide for GTA 6 Chapter 3 — missions, walkthrough, locations and rewards. Design preview; content is added as it is verified.</p>
+            <p>An unofficial fan guide for GTA 6 Chapter 3 — what the chapter is, how long it runs, and what to do before finishing it. Design preview; content is added as it is verified.</p>
           </div>
           <div>
             <h4>Guides</h4>
             <ul>
-              <li><a href="#missions">Mission List</a></li>
-              <li><a href="#hub">Guide hub</a></li>
-              <li><a href="#guides">Guides &amp; reference</a></li>
-              <li><a href="#answers">Answers</a></li>
+              <li><a href="#hub">Other GTA 6 Guides</a></li>
+              <li><a href="#checklist">Before You Finish</a></li>
+              <li><a href="#faqs">FAQs</a></li>
+              <li><a href="#side-activities">Side Activities</a></li>
             </ul>
           </div>
           <div>
             <h4>Chapter 3</h4>
             <ul>
               <li><a href="#map">Interactive map</a></li>
-              <li><a href="#locations">Locations</a></li>
-              <li><a href="#rewards">Rewards &amp; trophies</a></li>
-              <li><a href="#videos">Videos</a></li>
+              <li><a href="#what-is">What Is Chapter 3</a></li>
+              <li><a href="#how-long">How Long Is Chapter 3</a></li>
+              <li><a href="#vs-chapter-2">Chapter 3 vs Chapter 2</a></li>
             </ul>
           </div>
           <div>
@@ -1162,8 +1219,8 @@
             <ul>
               <li><a href="#top">Back to top</a></li>
               <li><a href="#search">Search</a></li>
-              <li><a href="#hub">Characters</a></li>
-              <li><a href="#rewards">Missables</a></li>
+              <li><a href="#faqs">FAQs</a></li>
+              <li><a href="#hub">Guide hub</a></li>
             </ul>
           </div>
         </div>
@@ -1279,6 +1336,66 @@
           blocks.forEach(function (b) { b.classList.add('reveal'); io.observe(b); });
           setTimeout(function () { blocks.forEach(function (b) { b.classList.add('in'); }); }, 900);
         }
+
+        // Locations view — second view inside this same artifact.
+        // Header-menu and Toolkit Locations links open this view;
+        // Home Page links return to the homepage view.
+        var homeMain = document.getElementById('top');
+        var locView = document.getElementById('locations-view');
+        var locNavLink = document.querySelector('nav.main a[data-locations-link]');
+        function showLocations() {
+          if (!locView || !homeMain) return;
+          homeMain.hidden = true;
+          locView.hidden = false;
+          locView.querySelectorAll('.reveal').forEach(function (b) { b.classList.add('in'); });
+          if (locNavLink) locNavLink.setAttribute('aria-current', 'page');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        function showHome(targetId) {
+          if (!locView || !homeMain) return;
+          locView.hidden = true;
+          homeMain.hidden = false;
+          if (locNavLink) locNavLink.removeAttribute('aria-current');
+          if (targetId) {
+            var target = document.getElementById(targetId);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+          }
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        document.querySelectorAll('[data-locations-link]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            showLocations();
+            if (window.history && window.history.pushState) window.history.pushState(null, '', '#locations');
+          });
+        });
+        document.querySelectorAll('[data-home-link]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            showHome();
+            if (window.history && window.history.pushState) window.history.pushState(null, '', '#top');
+          });
+        });
+        // Any other in-page link clicked while the Locations view is open
+        // returns to the homepage view first, then scrolls to its target.
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          if (link.hasAttribute('data-locations-link') || link.hasAttribute('data-home-link')) return;
+          link.addEventListener('click', function (e) {
+            if (!locView || locView.hidden) return;
+            var id = (link.getAttribute('href') || '').slice(1);
+            e.preventDefault();
+            showHome(id || undefined);
+            if (id && window.history && window.history.pushState) window.history.pushState(null, '', '#' + id);
+          });
+        });
+        window.addEventListener('hashchange', function () {
+          if (window.location.hash === '#locations') showLocations();
+          else if (locView && !locView.hidden) showHome((window.location.hash || '').slice(1) || undefined);
+        });
+        if (window.location.hash === '#locations') showLocations();
       })();
     </script>
   </body>
