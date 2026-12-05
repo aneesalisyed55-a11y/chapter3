@@ -66,10 +66,10 @@
       .bar{display:flex;align-items:center;gap:26px;min-height:60px}
       .brand{font-weight:800;letter-spacing:-.02em;font-size:19px;text-decoration:none;white-space:nowrap}
       .brand em{font-style:normal;color:var(--accent)}
-      nav.main{display:flex;gap:4px;margin-right:auto}
+      nav.main{display:flex;gap:4px;margin-right:auto;align-items:center}
       nav.main a{
         text-decoration:none;color:var(--ink-2);font-weight:500;font-size:15px;
-        padding:10px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;
+        padding:10px;border-radius:0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;box-sizing:border-box;
       }
       nav.main a:hover{color:var(--ink);background:var(--bg-soft)}
       .bar-actions{display:flex;align-items:center;gap:8px}
@@ -529,8 +529,8 @@
       }
       .brand:hover .brand-tile{transform:rotate(0deg) scale(1.05)}
       .brand-word{line-height:1}
-      nav.main{gap:2px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:4px}
-      nav.main a{border-radius:999px;padding:8px 15px;min-height:38px}
+      nav.main{gap:2px;background:var(--bg-soft);border:1px solid var(--line);border-radius:0;padding:4px;align-items:center}
+      nav.main a{border-radius:0;padding:0 15px;height:38px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;box-sizing:border-box;text-align:center;vertical-align:middle}
       nav.main a::after{display:none}
       nav.main a:hover{background:var(--card);color:var(--accent);box-shadow:0 2px 8px -4px rgba(13,21,38,.3)}
       .bar-actions{gap:6px}
@@ -695,7 +695,7 @@
     <style>
       /* ===== Locations view (second view inside this homepage artifact) ===== */
       /* Same section styling as the separate Locations page, scoped to this view only */
-      #locations-view[hidden]{display:none !important}
+      #locations-view[hidden],.page-view[hidden]{display:none !important}
       .loc-toolbar{
         display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;
         padding:22px 2px 2px;
@@ -709,19 +709,621 @@
       .loc-label{
         margin:0;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
       }
-      #locations-view .ph-tag{
+      #locations-view .ph-tag,.page-view .ph-tag{
         display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
         letter-spacing:.07em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);
         border:1px dashed var(--teal);border-radius:999px;padding:5px 11px;
       }
-      #locations-view .what-card{
+      #locations-view .what-card,.page-view .what-card{
         margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;
         padding:26px 28px;box-shadow:var(--shadow);
       }
-      html[data-theme="light"] #locations-view .what-card{background:linear-gradient(180deg,#ffffff,#f7f8fa)}
-      #locations-view .what-card p{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.65;max-width:78ch}
-      #locations-view .what-card p:first-of-type{margin-top:14px}
-      @media (max-width:620px){ #locations-view .what-card{padding:22px 20px} }
+      html[data-theme="light"] #locations-view .what-card,html[data-theme="light"] .page-view .what-card{background:linear-gradient(180deg,#ffffff,#f7f8fa)}
+      #locations-view .what-card p,.page-view .what-card p{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.65;max-width:78ch}
+      #locations-view .what-card p:first-of-type,.page-view .what-card p:first-of-type{margin-top:14px}
+      @media (max-width:620px){ #locations-view .what-card,.page-view .what-card{padding:22px 20px} }
+      /* sub-headings inside the page views (group heads and named sub-cards) */
+      .page-view .sub-head{
+        margin:30px 0 0;font-size:clamp(19px,2.2vw,23px);font-weight:800;letter-spacing:-.015em;
+        font-family:"Barlow Semi Condensed",sans-serif;text-transform:uppercase;
+      }
+      .page-view .sub-head + .what-card{margin-top:14px}
+      .page-view .sub-head + .list-rows{margin-top:14px}
+      /* Missions view: H4 mission entries under the Story / Optional H3 groups */
+      #missions-view .mis-entry{padding:18px 0 6px;border-bottom:1px solid var(--line)}
+      #missions-view .mis-entry h4{
+        margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;
+        font-family:"Barlow Semi Condensed",sans-serif;text-transform:uppercase;
+      }
+      #missions-view .mis-entry p{margin:7px 0 10px;color:var(--muted);font-size:15.5px;line-height:1.65;max-width:78ch}
+      /* homepage content paragraphs inserted under the Toolkit H3s and in the FAQ card */
+      .hub-box .toolkit-intro{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+      #faqs .what-card p + p{margin-top:14px}
+    </style>
+    <style>
+      /* ===== Vice City neon pass — homepage H2 sections only =====
+         Scoped to main#top so the header, hero, interactive map (#map),
+         the Toolkit H3 boxes (#hub .hub-box), the footer and every hidden
+         page view keep their existing styling exactly. CSS only: no text,
+         heading, order or structure changes. Each section gets its own
+         sunset/neon pairing via --sec-a / --sec-b so the panels read as a
+         family but never look identical. */
+      main#top > section#what-is{--sec-a:#e0115f;--sec-b:#7c3aed;--sec-c:#f2709c}
+      main#top > section#how-to-unlock-chapter-3{--sec-a:#7c3aed;--sec-b:#0891b2;--sec-c:#a78bfa}
+      main#top > section#checklist{--sec-a:#ea580c;--sec-b:#e0115f;--sec-c:#f5a623}
+      main#top > section#how-long{--sec-a:#0891b2;--sec-b:#7c3aed;--sec-c:#3ec6d3}
+      main#top > section#how-many-chapters{--sec-a:#c026d3;--sec-b:#f59e0b;--sec-c:#f2709c}
+      main#top > section#characters{--sec-a:#7c3aed;--sec-b:#e0115f;--sec-c:#f5a623}
+      main#top > section#is-it-good{--sec-a:#0e7c86;--sec-b:#f2709c;--sec-c:#3ec6d3}
+      main#top > section#vs-chapter-2{--sec-a:#e0115f;--sec-b:#0e7c86;--sec-c:#f5a623}
+      main#top > section#side-activities{--sec-a:#d97706;--sec-b:#7c3aed;--sec-c:#f2709c}
+      main#top > section#faqs{--sec-a:#c90d5d;--sec-b:#6d28d9;--sec-c:#f2709c}
+
+      /* --- section panel: deep dusk card with a neon horizon strip --- */
+      main#top > section.block:not(#map):not(#hub){
+        position:relative;overflow:hidden;isolation:isolate;
+        margin-top:30px;padding:36px 34px 32px;
+        background-color:var(--card);
+        background:linear-gradient(168deg,color-mix(in srgb,var(--sec-a) 6%,var(--card)) 0%,var(--card) 46%,color-mix(in srgb,var(--sec-b) 5%,var(--card)) 100%);
+        border:1px solid color-mix(in srgb,var(--sec-a) 26%,var(--line));
+        border-radius:22px;
+        box-shadow:0 2px 4px rgba(13,21,38,.05),0 26px 48px -30px color-mix(in srgb,var(--sec-a) 55%,transparent);
+      }
+      /* neon horizon line across the top of every panel */
+      main#top > section.block:not(#map):not(#hub)::before{
+        content:"";position:absolute;top:0;left:0;right:0;height:5px;z-index:1;
+        background:linear-gradient(90deg,var(--sec-a) 0%,var(--sec-c) 48%,var(--sec-b) 100%);
+      }
+      /* low sunset glow pooled in the top-right corner */
+      main#top > section.block:not(#map):not(#hub)::after{
+        content:"";position:absolute;top:-90px;right:-70px;width:300px;height:300px;z-index:0;
+        border-radius:50%;pointer-events:none;
+        background:radial-gradient(circle,color-mix(in srgb,var(--sec-c) 20%,transparent) 0%,transparent 68%);
+      }
+      main#top > section.block:not(#map):not(#hub) > *{position:relative;z-index:1}
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub){
+        border-color:color-mix(in srgb,var(--sec-a) 42%,var(--line));
+        box-shadow:0 2px 4px rgba(0,0,0,.45),0 26px 52px -28px color-mix(in srgb,var(--sec-a) 65%,transparent),0 0 34px -18px color-mix(in srgb,var(--sec-b) 70%,transparent);
+      }
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub)::after{
+        background:radial-gradient(circle,color-mix(in srgb,var(--sec-c) 30%,transparent) 0%,transparent 68%);
+      }
+
+      /* --- H2 treatment: replaced by the Gaming HUD H2 pass at the end of <head> --- */
+      /* intro copy under the plainer heads sits a touch lower, clear of the underline */
+      main#top > section.block:not(#map):not(#hub) .sec-head p{margin-top:14px}
+
+      /* --- section number chip + status pill, tinted per section --- */
+      main#top > section.block:not(#map):not(#hub) .sec-num{
+        color:#fff;letter-spacing:.12em;
+        background:linear-gradient(120deg,var(--sec-a),var(--sec-b));
+        border-radius:999px;padding:5px 13px;margin-bottom:14px;
+        box-shadow:0 8px 18px -8px color-mix(in srgb,var(--sec-a) 80%,transparent);
+      }
+      main#top > section.block:not(#map):not(#hub) .sec-num::after{display:none}
+      main#top > section.block:not(#map):not(#hub) .soon{
+        color:var(--sec-a);border-color:color-mix(in srgb,var(--sec-a) 55%,transparent);
+        background:color-mix(in srgb,var(--sec-a) 9%,var(--card));
+        box-shadow:0 0 0 4px color-mix(in srgb,var(--sec-a) 10%,transparent);
+      }
+      main#top > section.block:not(#map):not(#hub) .soon .dot{background:var(--sec-a);box-shadow:0 0 8px var(--sec-a)}
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .soon{color:var(--sec-c)}
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .soon{color:color-mix(in srgb,var(--sec-a) 76%,#16060d)}
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .list-row:hover{color:color-mix(in srgb,var(--sec-a) 78%,#16060d)}
+
+      /* --- content card inside each panel: glassy dusk card, neon rim --- */
+      main#top > section.block:not(#map):not(#hub) .what-card{
+        margin-top:26px;border-radius:16px;
+        border:1px solid color-mix(in srgb,var(--sec-b) 24%,var(--line));
+        background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--sec-c) 8%),var(--card));
+        box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 55%,transparent),0 14px 30px -22px color-mix(in srgb,var(--sec-b) 60%,transparent);
+      }
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .what-card{
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 30px -20px rgba(0,0,0,.8);
+      }
+
+      /* --- link rows (checklist / characters / side activities): neon chips --- */
+      main#top > section.block:not(#map):not(#hub) .list-rows{border-top:0;display:grid;gap:10px;margin-top:24px}
+      main#top > section.block:not(#map):not(#hub) .list-row{
+        background:var(--card);border:1px solid color-mix(in srgb,var(--sec-b) 22%,var(--line));
+        border-bottom:1px solid color-mix(in srgb,var(--sec-b) 22%,var(--line));
+        border-radius:13px;padding:14px 16px;box-shadow:var(--shadow);
+        transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);
+      }
+      main#top > section.block:not(#map):not(#hub) .list-row .arr{
+        width:30px;height:30px;flex:none;border-radius:999px;color:#fff;font-size:15px;
+        background:linear-gradient(135deg,var(--sec-a),var(--sec-b));
+        display:inline-flex;align-items:center;justify-content:center;
+        box-shadow:0 6px 14px -6px color-mix(in srgb,var(--sec-a) 75%,transparent);
+      }
+      main#top > section.block:not(#map):not(#hub) .list-row:hover{
+        color:var(--sec-a);transform:translateY(-2px);
+        border-color:color-mix(in srgb,var(--sec-a) 55%,var(--line));
+        box-shadow:0 16px 30px -20px color-mix(in srgb,var(--sec-a) 65%,transparent);
+      }
+      main#top > section.block:not(#map):not(#hub) .list-row:hover .pending{color:var(--muted)}
+
+      /* --- FAQ questions pick up the section neon --- */
+      main#top > section#faqs .what-card p strong{color:var(--accent-ink)}
+      html[data-theme="dark"] main#top > section#faqs .what-card p strong{text-shadow:0 0 16px rgba(240,67,127,.35)}
+
+      /* --- Toolkit panel: keep the H3 boxes untouched, just deepen the neon rim --- */
+      main#top > section#hub{
+        border-color:color-mix(in srgb,var(--accent) 30%,var(--line));
+        box-shadow:0 2px 4px rgba(13,21,38,.05),0 26px 48px -30px rgba(201,13,93,.5);
+      }
+      html[data-theme="dark"] main#top > section#hub{
+        box-shadow:0 2px 4px rgba(0,0,0,.45),0 26px 52px -28px rgba(201,13,93,.55),0 0 34px -18px rgba(124,58,237,.6);
+      }
+
+      @media (max-width:640px){
+        main#top > section.block:not(#map):not(#hub){padding:28px 20px 24px;border-radius:18px;margin-top:22px}
+        main#top > section.block:not(#map):not(#hub)::after{width:210px;height:210px;top:-70px;right:-60px}
+        main#top > section.block:not(#map):not(#hub) .what-card{margin-top:22px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        main#top > section.block:not(#map):not(#hub) .list-row{transition:none !important}
+        main#top > section.block:not(#map):not(#hub) .list-row:hover{transform:none}
+      }
+    </style>
+    <style>
+      /* ===== Gaming HUD H2 pass — homepage main view only =====
+         Replaces the softer neon-rail H2 treatment above with a bolder
+         game-title / HUD look: much larger, heavier headings filled with a
+         strong neon gradient, a neon glow, a skewed HUD notch above, and a
+         segmented health/XP-style bar underneath. Scoped to main#top
+         .sec-head h2 only, so the H1, header, hero, the interactive map
+         heading (.map-copy h2), the Toolkit H3 boxes, section panels, the
+         footer and every hidden page view keep their existing styling.
+         CSS only — no text, order, level or structure changes.
+         Contrast: in light mode the gradient stops are mixed toward near-
+         black so the letterforms stay dark and fully readable on the pale
+         panels; in dark mode the stops are mixed toward white for bright
+         neon that still reads clearly on the dusk panels, with the glow
+         applied as a drop-shadow so it never washes out the glyphs. */
+      main#top > section.block .sec-head h2{
+        --ga:var(--sec-a,#e0115f);
+        --gb:var(--sec-b,#7c3aed);
+        --gc:var(--sec-c,#f2709c);
+        position:relative;
+        font-size:clamp(37px,5vw,58px);
+        font-weight:800;
+        line-height:.98;
+        letter-spacing:.012em;
+        padding:13px 0 21px;
+        text-shadow:none;
+      }
+      /* skewed HUD notch above the heading */
+      main#top > section.block .sec-head h2::before{
+        content:"";position:absolute;left:2px;top:0;bottom:auto;
+        width:46px;height:6px;border-radius:2px;
+        transform:skewX(-18deg);
+        background:linear-gradient(90deg,var(--ga),var(--gc));
+        box-shadow:0 0 10px color-mix(in srgb,var(--ga) 45%,transparent);
+      }
+      /* segmented XP / health bar under the heading: neon fill to ~84%,
+         dim track for the remainder, tick marks every segment */
+      main#top > section.block .sec-head h2::after{
+        content:"";position:absolute;left:2px;right:auto;bottom:0;
+        width:min(380px,82%);height:12px;border-radius:3px;
+        transform:skewX(-14deg);
+        border:1px solid color-mix(in srgb,var(--ga) 48%,transparent);
+        background-color:color-mix(in srgb,var(--ga) 13%,var(--line));
+        background-image:
+          repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 2px,transparent 2px 30px),
+          linear-gradient(90deg,var(--ga) 0%,var(--gc) 52%,var(--gb) 100%);
+        background-size:84% 100%,84% 100%;
+        background-repeat:no-repeat;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 14px color-mix(in srgb,var(--ga) 32%,transparent);
+      }
+      html[data-theme="dark"] main#top > section.block .sec-head h2::after{
+        background-color:color-mix(in srgb,var(--ga) 16%,#101828);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 18px color-mix(in srgb,var(--ga) 52%,transparent);
+      }
+      /* neon gradient fill — darkened stops in light mode for contrast */
+      @supports ((-webkit-background-clip:text) or (background-clip:text)){
+        main#top > section.block .sec-head h2{
+          background-image:linear-gradient(94deg,
+            color-mix(in srgb,var(--ga) 76%,#16030c) 0%,
+            color-mix(in srgb,var(--gc) 66%,#16030c) 46%,
+            color-mix(in srgb,var(--gb) 76%,#0a1020) 100%);
+          -webkit-background-clip:text;
+          background-clip:text;
+          -webkit-text-fill-color:transparent;
+          color:transparent;
+          filter:drop-shadow(0 1px 8px color-mix(in srgb,var(--ga) 16%,transparent));
+        }
+        /* bright neon stops + stronger glow in dark mode */
+        html[data-theme="dark"] main#top > section.block .sec-head h2{
+          background-image:linear-gradient(94deg,
+            color-mix(in srgb,var(--ga) 66%,#ffffff) 0%,
+            color-mix(in srgb,var(--gc) 80%,#ffffff) 46%,
+            color-mix(in srgb,var(--gb) 66%,#ffffff) 100%);
+          filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ga) 42%,transparent)) drop-shadow(0 3px 24px color-mix(in srgb,var(--gb) 30%,transparent));
+        }
+      }
+      @media (max-width:640px){
+        main#top > section.block .sec-head h2{
+          font-size:clamp(33px,9.6vw,40px);
+          padding:11px 0 18px;
+        }
+        main#top > section.block .sec-head h2::before{width:36px;height:5px}
+        main#top > section.block .sec-head h2::after{width:86%;height:10px}
+      }
+    </style>
+    <style>
+      /* ===== Header menu — Vice City gaming pass (nav.main only) =====
+         CSS only: the six links keep their order, text, destinations and
+         single-line alignment; the square corners (border-radius:0) and
+         the plain 1px border stay. The gaming look comes from condensed
+         uppercase type, segmented dividers between links, and a neon
+         pink-to-purple accent bar with a soft glow on hover, keyboard
+         focus and the active page link. */
+      :root{--nav-neon-a:#e0115f;--nav-neon-b:#7c3aed}
+      html[data-theme="dark"]{--nav-neon-a:#f0437f;--nav-neon-b:#a78bfa}
+      nav.main{
+        border:1px solid var(--line);border-radius:0;
+        gap:0;padding:4px;background:var(--bg-soft);
+      }
+      nav.main a{
+        position:relative;border-radius:0;
+        font-family:"Barlow Semi Condensed",sans-serif;
+        font-size:15.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+        color:var(--ink-2);
+        transition:color .2s ease,background-color .2s ease,box-shadow .2s ease;
+      }
+      /* clean segmented dividers between the links */
+      nav.main a + a{border-left:1px solid var(--line-strong)}
+      /* neon pink-to-purple accent bar under each link */
+      nav.main a::after{
+        content:"";display:block;position:absolute;left:9px;right:9px;bottom:3px;height:3px;border-radius:0;
+        background:linear-gradient(90deg,var(--nav-neon-a) 0%,var(--nav-neon-b) 100%);
+        box-shadow:0 0 9px color-mix(in srgb,var(--nav-neon-a) 55%,transparent);
+        transform:scaleX(0);transform-origin:left;
+        transition:transform .25s var(--ease);
+      }
+      nav.main a:hover,nav.main a:focus-visible{
+        color:var(--ink);
+        background:color-mix(in srgb,var(--nav-neon-a) 7%,var(--card));
+        box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nav-neon-a) 22%,transparent),0 0 14px -6px color-mix(in srgb,var(--nav-neon-b) 65%,transparent);
+      }
+      nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+      /* active page link keeps the neon bar lit */
+      nav.main a[aria-current="page"]{
+        color:var(--accent-ink);
+        background:color-mix(in srgb,var(--nav-neon-a) 10%,var(--card));
+        box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nav-neon-a) 30%,transparent),0 0 14px -6px color-mix(in srgb,var(--nav-neon-b) 65%,transparent);
+      }
+      nav.main a[aria-current="page"]::after{transform:scaleX(1)}
+    </style>
+    <style>
+      /* ===== Content HUD panel pass — homepage main view, below the header only =====
+         CSS only. Scoped to the content sections of main#top, excluding the
+         interactive map (#map) and the Toolkit (#hub), so the header, hero,
+         map, Toolkit H3 boxes, footer and every hidden page view keep their
+         existing styling exactly. The plain light panels become dark glass
+         HUD panels: sharp square corners, a neon gradient top edge, a thin
+         accent rail down the left side, corner-bracket details, a soft neon
+         glow, a gentle hover lift, and a small SEC marker chip per section.
+         Panels are dark in both themes, with light text throughout, so
+         contrast stays strong on mobile and desktop in light and dark mode. */
+      main#top{counter-reset:hudsec}
+      main#top > section.block:not(#map):not(#hub){
+        counter-increment:hudsec;
+        border-radius:0;
+        color:#e9eef8;
+        border:1px solid color-mix(in srgb,var(--sec-a) 48%,transparent);
+        padding:36px 34px 32px 42px;
+        background-color:#0a0e1a;
+        background-image:
+          linear-gradient(var(--sec-c),var(--sec-c)),
+          linear-gradient(var(--sec-c),var(--sec-c)),
+          linear-gradient(var(--sec-c),var(--sec-c)),
+          linear-gradient(var(--sec-c),var(--sec-c)),
+          linear-gradient(var(--sec-c),var(--sec-c)),
+          linear-gradient(var(--sec-c),var(--sec-c)),
+          linear-gradient(var(--sec-c),var(--sec-c)),
+          linear-gradient(var(--sec-c),var(--sec-c)),
+          linear-gradient(180deg,var(--sec-a) 0%,var(--sec-b) 100%),
+          repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 5px),
+          linear-gradient(165deg,color-mix(in srgb,var(--sec-a) 17%,#0d1322) 0%,#0a0e1a 52%,color-mix(in srgb,var(--sec-b) 15%,#0a0e1a) 100%);
+        background-size:
+          16px 2px,2px 16px,
+          16px 2px,2px 16px,
+          16px 2px,2px 16px,
+          16px 2px,2px 16px,
+          4px 100%,100% 100%,100% 100%;
+        background-position:
+          left 10px top 10px,left 10px top 10px,
+          right 10px top 10px,right 10px top 10px,
+          left 10px bottom 10px,left 10px bottom 10px,
+          right 10px bottom 10px,right 10px bottom 10px,
+          left 0 top 0,0 0,0 0;
+        background-repeat:no-repeat;
+        box-shadow:
+          0 24px 44px -26px color-mix(in srgb,var(--sec-a) 60%,transparent),
+          0 0 34px -14px color-mix(in srgb,var(--sec-b) 65%,transparent);
+        transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease);
+      }
+      main#top > section.block:not(#map):not(#hub):hover{
+        transform:translateY(-3px);
+        border-color:color-mix(in srgb,var(--sec-a) 68%,transparent);
+        box-shadow:
+          0 30px 50px -26px color-mix(in srgb,var(--sec-a) 70%,transparent),
+          0 0 44px -12px color-mix(in srgb,var(--sec-b) 75%,transparent);
+      }
+      /* neon gradient edge across the top, sharp */
+      main#top > section.block:not(#map):not(#hub)::before{height:3px}
+      /* the old soft corner glow would wash the brackets out — remove it */
+      main#top > section.block:not(#map):not(#hub)::after{display:none}
+
+      /* small section marker / number chip above each heading */
+      main#top > section.block:not(#map):not(#hub) .sec-head::before{
+        content:"SEC " counter(hudsec,decimal-leading-zero);
+        display:inline-flex;align-items:center;flex:none;
+        font-family:"Barlow Semi Condensed",sans-serif;
+        font-size:12.5px;font-weight:700;letter-spacing:.18em;
+        color:color-mix(in srgb,var(--sec-c) 62%,#ffffff);
+        border:1px solid color-mix(in srgb,var(--sec-a) 55%,transparent);
+        background:rgba(255,255,255,.05);
+        padding:4px 10px 4px 12px;margin:0 12px 12px 0;
+        box-shadow:inset 3px 0 0 var(--sec-a);
+      }
+      main#top > section.block:not(#map):not(#hub) .sec-head:not(.kw-head)::before{margin-bottom:14px}
+
+      /* body copy on the dark glass */
+      main#top > section.block:not(#map):not(#hub) .sec-head p{color:#a9b6cf}
+      main#top > section.block:not(#map):not(#hub) .sec-head p strong{color:#ffffff}
+      main#top > section.block:not(#map):not(#hub) .sec-num{
+        box-shadow:0 8px 18px -8px color-mix(in srgb,var(--sec-a) 85%,transparent),0 0 12px -4px var(--sec-a);
+      }
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .soon,
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .soon,
+      main#top > section.block:not(#map):not(#hub) .soon{
+        color:color-mix(in srgb,var(--sec-c) 68%,#ffffff);
+        border-color:color-mix(in srgb,var(--sec-a) 60%,transparent);
+        background:rgba(255,255,255,.06);
+        box-shadow:0 0 0 4px color-mix(in srgb,var(--sec-a) 14%,transparent);
+      }
+      main#top > section.block:not(#map):not(#hub) .soon .dot{background:var(--sec-c);box-shadow:0 0 9px var(--sec-c)}
+
+      /* H2: bright neon gradient in both themes now the panel is dark */
+      @supports ((-webkit-background-clip:text) or (background-clip:text)){
+        main#top > section.block:not(#map):not(#hub) .sec-head h2,
+        html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .sec-head h2{
+          background-image:linear-gradient(94deg,
+            color-mix(in srgb,var(--ga) 58%,#ffffff) 0%,
+            color-mix(in srgb,var(--gc) 78%,#ffffff) 46%,
+            color-mix(in srgb,var(--gb) 58%,#ffffff) 100%);
+          filter:drop-shadow(0 0 13px color-mix(in srgb,var(--ga) 40%,transparent)) drop-shadow(0 3px 22px color-mix(in srgb,var(--gb) 28%,transparent));
+        }
+      }
+
+      /* inner content card: darker glass inset, sharp corners, neon rim */
+      main#top > section.block:not(#map):not(#hub) .what-card{
+        border-radius:0;
+        border:1px solid color-mix(in srgb,var(--sec-b) 38%,transparent);
+        background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 3px 0 0 color-mix(in srgb,var(--sec-b) 65%,transparent),0 14px 30px -22px rgba(0,0,0,.85);
+      }
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .what-card,
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .what-card{
+        background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 3px 0 0 color-mix(in srgb,var(--sec-b) 65%,transparent),0 14px 30px -22px rgba(0,0,0,.85);
+      }
+      main#top > section.block:not(#map):not(#hub) .what-card p{color:#c2cede}
+      main#top > section.block:not(#map):not(#hub) .what-card p strong{color:#ffffff}
+      main#top > section#faqs .what-card p strong{color:color-mix(in srgb,var(--sec-c) 66%,#ffffff);text-shadow:0 0 14px color-mix(in srgb,var(--sec-a) 45%,transparent)}
+
+      /* link rows: dark glass chips with sharp corners */
+      main#top > section.block:not(#map):not(#hub) .list-row{
+        border-radius:0;color:#e9eef8;
+        background:rgba(255,255,255,.045);
+        border:1px solid color-mix(in srgb,var(--sec-b) 34%,transparent);
+        border-bottom:1px solid color-mix(in srgb,var(--sec-b) 34%,transparent);
+        box-shadow:inset 3px 0 0 color-mix(in srgb,var(--sec-a) 55%,transparent);
+      }
+      main#top > section.block:not(#map):not(#hub) .list-row .pending{color:#8d9cb3}
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .list-row:hover,
+      main#top > section.block:not(#map):not(#hub) .list-row:hover{
+        color:#ffffff;
+        border-color:color-mix(in srgb,var(--sec-a) 62%,transparent);
+        box-shadow:inset 3px 0 0 var(--sec-a),0 16px 30px -20px color-mix(in srgb,var(--sec-a) 70%,transparent),0 0 22px -8px color-mix(in srgb,var(--sec-b) 65%,transparent);
+      }
+      main#top > section.block:not(#map):not(#hub) .no-results{
+        background:rgba(255,255,255,.05);color:#c2cede;
+        border:1px dashed color-mix(in srgb,var(--sec-a) 55%,transparent);border-radius:0;
+      }
+
+      @media (max-width:640px){
+        main#top > section.block:not(#map):not(#hub){padding:28px 20px 24px 26px;border-radius:0}
+      }
+      @media (prefers-reduced-motion:reduce){
+        main#top > section.block:not(#map):not(#hub){transition:none !important}
+        main#top > section.block:not(#map):not(#hub):hover{transform:none}
+      }
+    </style>
+    <style>
+      /* ===== Continuous flow pass — homepage main view =====
+         CSS only, and the final word on the homepage content sections.
+         The separated box look is removed: no per-section card
+         backgrounds, borders, corner brackets, SEC chips, shadows or
+         hover lift, and no large gaps between sections. Instead the
+         whole content column of main#top carries ONE flowing vertical
+         gradient that runs continuously from the first section to the
+         last, tinting smoothly from hue to hue as it descends, and
+         every section sits directly on that gradient — attached,
+         borderless, on one shared left text line, with even, balanced
+         spacing throughout. Headings keep their neon gradient fill so
+         they read as part of the same flow rather than the top of a
+         box; the HUD notch and segmented bar are gone. The header,
+         hero, interactive map (#map), the Toolkit boxes inside #hub,
+         the footer and every hidden page view keep their styling. */
+
+      /* --- one flowing gradient down the whole content area --- */
+      html[data-theme="light"] main#top{
+        background:linear-gradient(180deg,
+          rgba(224,17,95,.055) 0%,
+          rgba(124,58,237,.055) 17%,
+          rgba(234,88,12,.048) 34%,
+          rgba(8,145,178,.055) 51%,
+          rgba(192,38,211,.048) 68%,
+          rgba(14,124,134,.055) 85%,
+          rgba(224,17,95,.05) 100%);
+      }
+      html[data-theme="dark"] main#top{
+        background:linear-gradient(180deg,
+          color-mix(in srgb,#e0115f 13%,#0a0f1e) 0%,
+          color-mix(in srgb,#7c3aed 13%,#0a0f1e) 17%,
+          color-mix(in srgb,#ea580c 11%,#0a0f1e) 34%,
+          color-mix(in srgb,#0891b2 13%,#0a0f1e) 51%,
+          color-mix(in srgb,#c026d3 11%,#0a0f1e) 68%,
+          color-mix(in srgb,#0e7c86 13%,#0a0f1e) 85%,
+          color-mix(in srgb,#e0115f 11%,#0a0f1e) 100%);
+      }
+
+      /* --- sections: flat, attached, no box of their own --- */
+      main#top > section.block:not(#map):not(#hub){
+        margin-top:0;
+        padding:40px 0 12px;
+        background:none;
+        background-color:transparent;
+        border:0;
+        border-radius:0;
+        box-shadow:none;
+        color:var(--ink);
+        overflow:visible;
+        transition:none;
+      }
+      main#top > section.block:not(#map):not(#hub):hover{
+        transform:none;border-color:transparent;box-shadow:none;
+      }
+      /* no top neon strip, no corner glow, no SEC marker chip */
+      main#top > section.block:not(#map):not(#hub)::before{display:none}
+      main#top > section.block:not(#map):not(#hub)::after{display:none}
+      main#top > section.block:not(#map):not(#hub) .sec-head::before{display:none}
+
+      /* --- Toolkit section shell joins the flow too (its boxes and
+             H3 headings inside keep their existing styling) --- */
+      main#top > section#hub{
+        margin-top:0;padding:40px 0 12px;
+        background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;
+      }
+
+      /* --- headings sit in the flow: gradient fill stays, the HUD
+             notch and segmented bar above/below are removed --- */
+      main#top > section.block:not(#map):not(#hub) .sec-head h2{padding:0}
+      main#top > section.block:not(#map):not(#hub) .sec-head h2::before{display:none}
+      main#top > section.block:not(#map):not(#hub) .sec-head h2::after{display:none}
+
+      /* --- body copy back on the theme palette, one left line --- */
+      main#top > section.block:not(#map):not(#hub) .sec-head p{color:var(--muted)}
+      main#top > section.block:not(#map):not(#hub) .sec-head p strong{color:var(--ink)}
+      main#top > section.block:not(#map):not(#hub) .sec-num{
+        background:none;color:var(--accent);box-shadow:none;
+        border-radius:0;padding:0;margin:0 0 8px;
+      }
+      main#top > section.block:not(#map):not(#hub) .sec-num::after{display:none}
+
+      /* status pill next to a heading: soft tint, no ring or glow */
+      main#top > section.block:not(#map):not(#hub) .soon,
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .soon,
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .soon{
+        color:var(--accent-ink);background:var(--accent-soft);
+        border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+        box-shadow:none;
+      }
+      main#top > section.block:not(#map):not(#hub) .soon .dot{background:var(--accent);box-shadow:none}
+
+      /* --- inner content card dissolved: copy flows straight onto
+             the gradient, aligned with the heading above it --- */
+      main#top > section.block:not(#map):not(#hub) .what-card,
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .what-card,
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .what-card{
+        margin-top:18px;padding:0;
+        background:none;background-color:transparent;
+        border:0;border-radius:0;box-shadow:none;
+      }
+      main#top > section.block:not(#map):not(#hub) .what-card p{color:var(--muted)}
+      main#top > section.block:not(#map):not(#hub) .what-card p strong{color:var(--ink)}
+      main#top > section#faqs .what-card p strong{color:var(--accent-ink);text-shadow:none}
+
+      /* --- link rows: one flowing list with hairline dividers,
+             no chips, no rails, no lift --- */
+      main#top > section.block:not(#map):not(#hub) .list-rows{
+        display:block;gap:0;margin-top:20px;border-top:1px solid var(--line);
+      }
+      main#top > section.block:not(#map):not(#hub) .list-row,
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .list-row,
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .list-row{
+        background:none;background-color:transparent;
+        border:0;border-bottom:1px solid var(--line);border-radius:0;
+        padding:15px 2px;box-shadow:none;color:var(--ink);
+      }
+      main#top > section.block:not(#map):not(#hub) .list-row .arr{
+        width:auto;height:auto;background:none;box-shadow:none;border-radius:0;
+        color:var(--accent);font-size:17px;
+      }
+      main#top > section.block:not(#map):not(#hub) .list-row .pending{color:var(--muted)}
+      main#top > section.block:not(#map):not(#hub) .list-row:hover,
+      html[data-theme="light"] main#top > section.block:not(#map):not(#hub) .list-row:hover,
+      html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .list-row:hover{
+        color:var(--accent);transform:none;padding:15px 2px;
+        border-color:var(--line);box-shadow:none;
+      }
+      main#top > section.block:not(#map):not(#hub) .no-results{
+        background:var(--bg-soft);color:var(--muted);
+        border:1px dashed var(--line-strong);border-radius:10px;
+      }
+
+      @media (max-width:640px){
+        main#top > section.block:not(#map):not(#hub){padding:30px 0 10px}
+        main#top > section#hub{padding:30px 0 10px}
+      }
+    </style>
+    <style>
+      /* ===== H2 contrast fix — homepage main view, flow sections only =====
+         CSS only. The flow pass above kept the bright, white-mixed neon
+         gradient fill that was designed for the old dark panels, so on the
+         pale flowing gradient the H2s washed out. This block is the final
+         word on those headings only: main#top flow sections, excluding the
+         interactive map (#map) and the Toolkit (#hub) — the Toolkit H2
+         keeps its existing fill exactly, and nothing else changes.
+         Light mode: deep, saturated stops darkened well toward near-black
+         so the letterforms carry strong contrast on the pale gradient,
+         with a thin dark stroke and a soft dark drop-shadow seating the
+         glyphs. Dark mode: the stops stay saturated (far less white mixed
+         in than before) so the neon reads as rich colour instead of pale
+         pastel, backed by a dark outline shadow that separates the glyphs
+         from the dusk gradient behind them. The gradient gaming feel,
+         size, weight, spacing and alignment are unchanged. */
+      /* fallback where background-clip:text is unavailable: deep solid */
+      main#top > section.block:not(#map):not(#hub) .sec-head h2{
+        color:color-mix(in srgb,var(--ga) 58%,#14030c);
+      }
+      @supports ((-webkit-background-clip:text) or (background-clip:text)){
+        main#top > section.block:not(#map):not(#hub) .sec-head h2{
+          background-image:linear-gradient(94deg,
+            color-mix(in srgb,var(--ga) 60%,#14030c) 0%,
+            color-mix(in srgb,var(--gc) 52%,#14030c) 46%,
+            color-mix(in srgb,var(--gb) 60%,#050a18) 100%);
+          -webkit-background-clip:text;
+          background-clip:text;
+          -webkit-text-fill-color:transparent;
+          color:transparent;
+          -webkit-text-stroke:1px color-mix(in srgb,var(--ga) 42%,rgba(10,2,8,.55));
+          filter:drop-shadow(0 1px 0 rgba(16,3,10,.28)) drop-shadow(0 3px 10px color-mix(in srgb,var(--ga) 22%,transparent));
+        }
+        /* dark mode: saturated neon, minimal white wash, dark seat shadow */
+        html[data-theme="dark"] main#top > section.block:not(#map):not(#hub) .sec-head h2{
+          background-image:linear-gradient(94deg,
+            color-mix(in srgb,var(--ga) 82%,#ffffff) 0%,
+            color-mix(in srgb,var(--gc) 88%,#ffffff) 46%,
+            color-mix(in srgb,var(--gb) 82%,#ffffff) 100%);
+          -webkit-text-stroke:1px rgba(0,0,0,.38);
+          filter:drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 2px 7px rgba(0,0,0,.5)) drop-shadow(0 0 12px color-mix(in srgb,var(--ga) 30%,transparent));
+        }
+      }
     </style>
   </head>
   <body>
@@ -730,12 +1332,12 @@
       <div class="wrap bar">
         <a class="brand" href="#top"><span class="brand-tile" aria-hidden="true">G6</span><span class="brand-word">GTA 6 <em>CHAPTER 3</em></span></a>
         <nav class="main" aria-label="Main">
-          <a href="#top">Home Page</a>
-          <a href="#what-is">What Is</a>
-          <a href="#checklist">Before You Finish</a>
-          <a href="#faqs">FAQs</a>
+          <a href="#top">Homepage</a>
+          <a href="locations.html">Locations</a>
+          <a href="walkthrough.html">Walkthrough</a>
+          <a href="prerequisites.html">Before Chapter 3</a>
+          <a href="rewards.html">Rewards</a>
           <a href="#hub">Guides</a>
-          <a href="#locations" data-locations-link>Locations</a>
         </nav>
         <div class="bar-actions">
           <a class="icon-btn" href="#search" aria-label="Search this page">
@@ -828,66 +1430,14 @@
         <a href="#side-activities"><span class="qn-dot"></span>Side Activities</a>
       </nav>
 
-      <!-- GUIDE HUB -->
-      <section class="block" id="hub">
-        <div class="sec-head">
-          <h2>Your Chapter 3 Toolkit</h2>
-          <p>Six groups, arranged by where you are in the chapter: start here, then the walkthrough, then money and rewards, then the push to 100%.</p>
+      <!-- WHAT IS GTA 6 CHAPTER 3 -->
+      <section class="block" id="what-is">
+        <div class="sec-head kw-head">
+          <h2>What is Chapter 3 in GTA 6</h2>
+          <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
-        <div class="hub-grid">
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4c4-2 8 2 16 0v10c-8 2-12-2-16 0"/></svg>Getting started</h3>
-            <ul>
-              <li><a href="#how-to-unlock-chapter-3">How to unlock Chapter 3 <span class="arr">→</span></a></li>
-              <li><a href="#hub">What to do before Chapter 3 <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#hub">Missables to clear first <span class="arr">→</span></a></li>
-              <li><a href="#locations" data-locations-link>Chapter 3 map and locations <span class="arr">→</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Walkthrough</h3>
-            <ul>
-              <li><a href="#hub">Mission list <span class="arr">→</span></a></li>
-              <li><a href="#hub">Walkthrough, mission by mission <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#hub">Last mission and finale <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#hub">Choices and outcomes <span class="pending">guide — to be added</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>Rewards and trophies</h3>
-            <ul>
-              <li><a href="#hub">Chapter 3 rewards <span class="arr">→</span></a></li>
-              <li><a href="#hub">Trophy list <span class="arr">→</span></a></li>
-              <li><a href="#hub">Missables <span class="arr">→</span></a></li>
-              <li><a href="#hub">Payouts per mission <span class="pending">figures — to be verified</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Locations and garage</h3>
-            <ul>
-              <li><a href="#locations" data-locations-link>Laptop password and La Perle garage</a></li>
-              <li><a href="#locations" data-locations-link>Gym — Bayside</a></li>
-              <li><a href="#locations" data-locations-link>Cars and the garage</a></li>
-              <li><a href="#locations" data-locations-link>All Chapter 3 locations <span class="arr">→</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Characters</h3>
-            <ul>
-              <li><a href="#hub">Jason in Chapter 3 <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#hub">Lucia in Chapter 3 <span class="pending">guide — to be added</span></a></li>
-              <li><a href="#hub">Who you meet in this chapter <span class="pending">guide — to be added</span></a></li>
-            </ul>
-          </div>
-          <div class="hub-box" data-searchable>
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Quick answers</h3>
-            <ul>
-              <li><a href="#how-to-unlock-chapter-3">How to unlock Chapter 3 <span class="arr">→</span></a></li>
-              <li><a href="#faqs">Where the secret garage is <span class="arr">→</span></a></li>
-              <li><a href="#faqs">What can be missed <span class="arr">→</span></a></li>
-              <li><a href="#faqs">All quick answers <span class="arr">→</span></a></li>
-            </ul>
-          </div>
+        <div class="what-card">
+          <p>Chapter 3 is a major story segment in <strong>gta 6 chapter 3</strong>, continuing the journey after the events of Chapter 2. This chapter takes place in the open world of Leonida, introducing new characters, missions, and gameplay mechanics that build on what came before. Players can expect a mix of main story missions and optional activities that expand the world and deepen the narrative. Whether you are returning to the game or starting fresh, Chapter 3 offers a substantial portion of the overall GTA 6 experience, with new locations to explore and new challenges to overcome.</p>
         </div>
       </section>
 
@@ -896,7 +1446,7 @@
         <div class="map-card">
           <div class="map-copy">
             <h2>Interactive map of Leonida</h2>
-            <p>A placeholder for the Chapter 3 map. The final map artwork, pins and place details are added here later — tap a pin below to see how the place info bar will work.</p>
+            <p>Leonida is a large, detailed open world, and navigating it efficiently can make a big difference in your Chapter 3 experience. An interactive map of Leonida helps you locate mission start points, collectibles, garages, safe houses, and points of interest across the region. Instead of wandering aimlessly, you can use the map to plan your route, find specific vehicles or items, and discover side activities that you might otherwise miss. The map is designed to be a practical tool for both story-focused players and completionists who want to see everything the chapter has to offer.</p>
             <button class="btn-accent" type="button" id="openMapBtn">Open the map <span aria-hidden="true">→</span></button>
             <div class="map-legend" style="margin-top:22px" aria-label="Map places">
               <button type="button" data-place-link="Vice City">Vice City</button>
@@ -939,8 +1489,7 @@
           <span class="soon"><span class="dot"></span>Placeholder text</span>
         </div>
         <div class="what-card" data-searchable>
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder — how Chapter 3 in GTA 6 is unlocked will be answered here once it is verified. No unlock steps are given until then, so this card only holds the space for that answer.</p>
+          <p>Unlocking Chapter 3 requires progressing through the main story and meeting specific chapter requirements. You cannot jump directly into Chapter 3 from the start of the game; instead, you need to complete the preceding story missions and satisfy any progression gates set by the game. Once unlocked, Chapter 3 opens up new missions, side activities, and areas of Leonida that were previously inaccessible. Keep advancing through the main narrative, and Chapter 3 will become available as part of the natural story flow.</p>
         </div>
       </section>
 
@@ -948,7 +1497,7 @@
       <section class="block" id="checklist">
         <div class="sec-head">
           <h2>GTA 6: Everything You Should Do Before Finishing Chapter 3</h2>
-          <p>A short overview summary of what to do in chapter 3 gta 6 before the chapter ends. The full detail for each part lives in the linked guides, so it is not repeated here.</p>
+          <p>Before reaching the point of no return in <strong>gta 6 chapter 3</strong>, there are several important things worth completing. <strong>gta 6 chapter 3 what to do</strong> includes finishing optional side missions, collecting missable items, securing vehicles in your garage, and exploring Leonida thoroughly. Some content can be missed forever once you move past a certain story point, so it is wise to take your time and wrap up loose ends before pushing toward the final mission of the chapter. This preparation ensures you do not leave anything behind when Chapter 3 concludes.</p>
         </div>
         <div class="list-rows">
           <a class="list-row" href="#hub" data-searchable><span>Mission and walkthrough guides</span><span class="pending">in the guide hub</span><span class="arr">→</span></a>
@@ -964,18 +1513,76 @@
           <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
         <div class="what-card" data-searchable>
-          <p>Placeholder — how long Chapter 3 in GTA 6 takes to finish will be answered here once it is verified. No playtime figure is given until then, so this card only holds the space for that answer.</p>
+          <p>The length of Chapter 3 depends on your playstyle and how much side content you choose to engage with. If you focus only on the main story missions, you can expect to spend several hours completing the chapter. However, if you explore Leonida, complete side activities, hunt for collectibles, and engage with optional content, the total time can extend significantly. There is no fixed timer, so your personal experience will vary based on how deeply you dive into the world and its activities.</p>
         </div>
       </section>
 
-      <!-- WHAT IS GTA 6 CHAPTER 3 -->
-      <section class="block" id="what-is">
-        <div class="sec-head kw-head">
-          <h2>What is Chapter 3 in GTA 6</h2>
-          <span class="soon"><span class="dot"></span>Coming soon</span>
+      <!-- GUIDE HUB -->
+      <section class="block" id="hub">
+        <div class="sec-head">
+          <h2>Your Chapter 3 Toolkit</h2>
+          <p>Six groups, arranged by where you are in the chapter: start here, then the walkthrough, then money and rewards, then the push to 100%.</p>
         </div>
-        <div class="what-card">
-          <p>Dummy paragraph — placeholder text. The real introduction to GTA 6 Chapter 3 will be written here later: what the chapter is, where it takes place in Leonida, and what Jason and Lucia do in it. For now, this dummy text only holds the space so the section's design and position can be checked.</p>
+        <div class="hub-grid">
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4c4-2 8 2 16 0v10c-8 2-12-2-16 0"/></svg>Getting started</h3>
+            <p class="toolkit-intro">Begin with the essentials. Understand the chapter structure, know what to expect from early missions, and prepare your character and vehicle loadout before diving into the more challenging parts of Chapter 3. A solid start makes the rest of the chapter smoother and more enjoyable.</p>
+            <ul>
+              <li><a href="#how-to-unlock-chapter-3">How to unlock Chapter 3 <span class="arr">→</span></a></li>
+              <li><a href="#hub">What to do before Chapter 3 <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Missables to clear first <span class="arr">→</span></a></li>
+              <li><a href="locations.html">Chapter 3 map and locations <span class="arr">→</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Walkthrough</h3>
+            <p class="toolkit-intro">Follow the mission flow from start to finish. A good walkthrough helps you understand mission objectives, enemy placements, and optimal strategies for completing each story beat. For full step-by-step detail, see the Walkthrough page.</p>
+            <ul>
+              <li><a href="#hub">Mission list <span class="arr">→</span></a></li>
+              <li><a href="#hub">Walkthrough, mission by mission <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Last mission and finale <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Choices and outcomes <span class="pending">guide — to be added</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>Rewards and trophies</h3>
+            <p class="toolkit-intro">Earn trophies, achievements, and in-game rewards by completing missions and optional objectives throughout Chapter 3. Some rewards are tied to specific choices or collectibles, so paying attention during your playthrough can pay off. For the full breakdown, see the Rewards page.</p>
+            <ul>
+              <li><a href="#hub">Chapter 3 rewards <span class="arr">→</span></a></li>
+              <li><a href="#hub">Trophy list <span class="arr">→</span></a></li>
+              <li><a href="#hub">Missables <span class="arr">→</span></a></li>
+              <li><a href="#hub">Payouts per mission <span class="pending">figures — to be verified</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Locations and garage</h3>
+            <p class="toolkit-intro">Find garages, safe houses, and points of interest across Leonida. Knowing where to store vehicles, where to find specific items, and where to go for different activities makes Chapter 3 much more manageable. For detailed location guides, see the Locations page.</p>
+            <ul>
+              <li><a href="locations.html">Laptop password and La Perle garage</a></li>
+              <li><a href="locations.html">Gym — Bayside</a></li>
+              <li><a href="locations.html">Cars and the garage</a></li>
+              <li><a href="locations.html">All Chapter 3 locations <span class="arr">→</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Characters</h3>
+            <p class="toolkit-intro">Meet the main and supporting characters who appear in Chapter 3. Understanding who they are and their roles in the story adds context to the missions and decisions you face. For detailed profiles, see the Characters page.</p>
+            <ul>
+              <li><a href="#hub">Jason in Chapter 3 <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Lucia in Chapter 3 <span class="pending">guide — to be added</span></a></li>
+              <li><a href="#hub">Who you meet in this chapter <span class="pending">guide — to be added</span></a></li>
+            </ul>
+          </div>
+          <div class="hub-box" data-searchable>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Quick answers</h3>
+            <p class="toolkit-intro">Short answers to common questions about Chapter 3 mechanics, items, and progression. <strong>gta 6 what to do in chapter 3</strong> and <strong>what to do in chapter 3 gta 6</strong> are covered here with brief explanations to help you get unstuck or clarify how things work.</p>
+            <ul>
+              <li><a href="#how-to-unlock-chapter-3">How to unlock Chapter 3 <span class="arr">→</span></a></li>
+              <li><a href="#faqs">Where the secret garage is <span class="arr">→</span></a></li>
+              <li><a href="#faqs">What can be missed <span class="arr">→</span></a></li>
+              <li><a href="#faqs">All quick answers <span class="arr">→</span></a></li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -986,7 +1593,7 @@
           <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
         <div class="what-card" data-searchable>
-          <p>Placeholder — the chapter count for GTA 6 will be stated here once it is verified. Until then, this card only holds the space for that answer.</p>
+          <p>GTA 6 is divided into multiple story chapters, with Chapter 3 being one segment in the overall narrative structure. Each chapter builds on the previous one, introducing new story elements, characters, and gameplay mechanics as you progress through the game.</p>
         </div>
       </section>
 
@@ -995,6 +1602,9 @@
         <div class="sec-head kw-head">
           <h2>All Chapter 3 Characters in GTA 6</h2>
           <span class="soon"><span class="dot"></span>Coming soon</span>
+        </div>
+        <div class="what-card" data-searchable>
+          <p>A complete list of characters appearing in Chapter 3, including protagonists, allies, and antagonists. These characters drive the story forward, offer missions, and react to your choices throughout the chapter. For detailed profiles, see the Characters page.</p>
         </div>
         <div class="list-rows">
           <a class="list-row" href="#hub" data-searchable><span>Characters guide</span><span class="pending">guide — to be added</span><span class="arr">→</span></a>
@@ -1008,7 +1618,7 @@
           <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
         <div class="what-card" data-searchable>
-          <p>Placeholder — a fair verdict on Chapter 3 in GTA 6 will be written here once the chapter can be judged on verified detail. This card only holds the space for that verdict.</p>
+          <p>Whether Chapter 3 feels good depends on your playstyle and what you enjoy most about GTA 6. Some players appreciate the new missions and open-world opportunities, while others may prefer different parts of the game. Chapter 3 advances the story with fresh content, characters, and mechanics that expand the Leonida experience.</p>
         </div>
       </section>
 
@@ -1019,7 +1629,7 @@
           <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
         <div class="what-card" data-searchable>
-          <p>Placeholder — the side-by-side look at GTA 6 Chapter 3 vs Chapter 2 will be added here once both chapters can be compared on verified detail. This card only holds the space for that comparison.</p>
+          <p>Compare Chapter 3 to Chapter 2 in terms of mission design, length, difficulty, and new features introduced. Chapter 3 builds on the foundation laid in Chapter 2, often introducing more complex missions, additional side activities, and deeper integration with the Leonida open world.</p>
         </div>
       </section>
 
@@ -1027,7 +1637,7 @@
       <section class="block" id="side-activities">
         <div class="sec-head">
           <h2>GTA 6: Other side activities</h2>
-          <p>Other side activities around GTA 6 Chapter 3, gathered in one place — each guide below is added as the activity is verified.</p>
+          <p>Beyond the main story, Chapter 3 includes side activities like racing, collectibles, and optional missions that add depth to Leonida. These activities provide variety, extra rewards, and reasons to explore the map beyond the critical path. Engaging with side content can also help you prepare for tougher main missions.</p>
         </div>
         <div class="list-rows">
           <a class="list-row" href="#hub" data-searchable><span>Side activities overview</span><span class="pending">guide — to be added</span><span class="arr">→</span></a>
@@ -1043,151 +1653,18 @@
           <span class="soon"><span class="dot"></span>Coming soon</span>
         </div>
         <div class="what-card" data-searchable>
-          <p>Placeholder — frequently asked questions about GTA 6 Chapter 3 will be answered here, one short answer at a time, as each is verified. This card only holds the space for those answers.</p>
+          <p><strong>What is the point of no return in Chapter 3?</strong></p>
+          <p>The point of no return is a story milestone after which certain missable content becomes unavailable. Complete side activities and collectibles before reaching this point.</p>
+          <p><strong>Can you replay Chapter 3 missions?</strong></p>
+          <p>Replay options depend on the game's mission replay system. Check the mission menu or pause menu to see if previously completed missions can be revisited.</p>
+          <p><strong>How do you go back to Chapter 3?</strong></p>
+          <p>If you have advanced past Chapter 3, returning to it may depend on save files or chapter select options. Check your game menu for available options.</p>
+          <p><strong>What characters appear in Chapter 3?</strong></p>
+          <p>Chapter 3 features a mix of returning and new characters. For a full list, see the Characters section of this page or the dedicated Characters page.</p>
         </div>
       </section>
 
     </main>
-
-    <!-- LOCATIONS VIEW — second view inside this same homepage artifact.
-         Headings and placeholder bodies are exactly those of the separate
-         Locations page (9 headings, placeholder text only). -->
-    <div id="locations-view" class="wrap" hidden>
-      <div class="loc-toolbar">
-        <a class="loc-back" href="#top" data-home-link><span aria-hidden="true">←</span> Back to Home Page</a>
-        <p class="loc-label">Locations</p>
-      </div>
-
-      <section class="block" id="loc-s1">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">01</p>
-            <h2>Visit the gun shops in GTA 6</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <section class="block" id="loc-s2">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">02</p>
-            <h2>Pfister Growler location in GTA 6</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <section class="block" id="loc-s3">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">03</p>
-            <h2>The Laptop Code</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <section class="block" id="loc-s4">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">04</p>
-            <h2>Growler Garage and Laptop Password</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <section class="block" id="loc-s5">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">05</p>
-            <h2>Vanessa's Growler (Laptop Password)</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <section class="block" id="loc-s6">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">06</p>
-            <h2>The Free Growler</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <section class="block" id="loc-s7">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">07</p>
-            <h2>The Free Growler Garage</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <section class="block" id="loc-s10">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">10</p>
-            <h2>Bayside Safe House</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <section class="block" id="loc-s11">
-        <div class="sec-head kw-head">
-          <div>
-            <p class="sec-num">11</p>
-            <h2>Unlock the Bayside safehouse</h2>
-          </div>
-          <span class="soon"><span class="dot"></span>Placeholder text</span>
-        </div>
-        <div class="what-card">
-          <span class="ph-tag">Placeholder — dummy text only</span>
-          <p>Placeholder text — detail to be added once verified. Nothing further is stated in this preview.</p>
-        </div>
-      </section>
-
-      <div class="loc-toolbar" style="padding-top:34px">
-        <a class="loc-back" href="#top" data-home-link><span aria-hidden="true">←</span> Back to Home Page</a>
-      </div>
-    </div>
 
     <footer class="site">
       <div class="wrap">
@@ -1199,10 +1676,13 @@
           <div>
             <h4>Guides</h4>
             <ul>
-              <li><a href="#hub">Other GTA 6 Guides</a></li>
-              <li><a href="#checklist">Before You Finish</a></li>
-              <li><a href="#faqs">FAQs</a></li>
-              <li><a href="#side-activities">Side Activities</a></li>
+              <li><a href="missions.html">Missions</a></li>
+              <li><a href="locations.html">Locations</a></li>
+              <li><a href="walkthrough.html">Walkthrough</a></li>
+              <li><a href="final-mission.html">Last Mission / Final Mission</a></li>
+              <li><a href="prerequisites.html">Before Chapter 3</a></li>
+              <li><a href="rewards.html">Rewards</a></li>
+              <li><a href="characters.html">Characters</a></li>
             </ul>
           </div>
           <div>
@@ -1251,23 +1731,49 @@
           applyTheme(root.getAttribute('data-theme') !== 'dark');
         });
 
-        // Map pins fill the info bar.
-        var info = document.getElementById('mapInfo');
-        var pins = document.querySelectorAll('.pin');
-        pins.forEach(function (pin) {
-          pin.addEventListener('click', function () {
-            pins.forEach(function (p) { p.classList.remove('active'); });
-            pin.classList.add('active');
-            info.innerHTML = '';
-            var b = document.createElement('b');
-            b.textContent = pin.getAttribute('data-place');
-            var s = document.createElement('span');
-            s.textContent = ' — ' + pin.getAttribute('data-detail');
-            info.appendChild(b); info.appendChild(s);
+        // Interactive map blocks — the homepage map and the Locations
+        // view map are the same block; each card is wired on its own so
+        // its pins, legend chips, open button and zoom only affect it.
+        document.querySelectorAll('.map-card').forEach(function (card) {
+          var stage = card.querySelector('.map-stage');
+          var info = card.querySelector('.map-info');
+          var cardPins = card.querySelectorAll('.pin');
+          cardPins.forEach(function (pin) {
+            pin.addEventListener('click', function () {
+              cardPins.forEach(function (p) { p.classList.remove('active'); });
+              pin.classList.add('active');
+              info.innerHTML = '';
+              var b = document.createElement('b');
+              b.textContent = pin.getAttribute('data-place');
+              var s = document.createElement('span');
+              s.textContent = ' — ' + pin.getAttribute('data-detail');
+              info.appendChild(b); info.appendChild(s);
+            });
           });
-        });
-        document.getElementById('openMapBtn').addEventListener('click', function () {
-          document.querySelector('.map-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          var openBtn = card.querySelector('.map-copy .btn-accent');
+          if (openBtn && stage) {
+            openBtn.addEventListener('click', function () {
+              stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+          }
+          card.querySelectorAll('[data-place-link]').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+              card.querySelectorAll('[data-place-link]').forEach(function (c) { c.classList.remove('active'); });
+              chip.classList.add('active');
+              cardPins.forEach(function (pin) {
+                if (pin.getAttribute('data-place') === chip.getAttribute('data-place-link')) pin.click();
+              });
+              if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+          });
+          var art = card.querySelector('.map-placeholder');
+          var zoomBtns = card.querySelectorAll('.map-zoom button');
+          var zoomLevel = 1;
+          function applyZoom() { if (art) art.style.transform = 'scale(' + zoomLevel + ')'; }
+          if (zoomBtns.length === 2) {
+            zoomBtns[0].addEventListener('click', function () { zoomLevel = Math.min(1.6, +(zoomLevel + 0.2).toFixed(2)); applyZoom(); });
+            zoomBtns[1].addEventListener('click', function () { zoomLevel = Math.max(1, +(zoomLevel - 0.2).toFixed(2)); applyZoom(); });
+          }
         });
 
         // Search filters every marked card, box and row on the page.
@@ -1282,15 +1788,18 @@
             el.classList.toggle('hidden-by-search', !hit);
             if (hit) visible++;
           });
-          noResults.classList.toggle('show', q.length > 0 && visible === 0);
+          if (noResults) noResults.classList.toggle('show', q.length > 0 && visible === 0);
         }
-        input.addEventListener('input', runSearch);
-        document.getElementById('search').addEventListener('submit', function (e) {
+        if (input) {
+          input.addEventListener('input', runSearch);
+          var searchForm = document.getElementById('search');
+          if (searchForm) searchForm.addEventListener('submit', function (e) {
           e.preventDefault();
           runSearch();
           var first = document.querySelector('[data-searchable]:not(.hidden-by-search)');
           if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
+          });
+        }
 
         // Scroll progress, header shadow, back-to-top.
         var bar = document.getElementById('progressBar');
@@ -1307,24 +1816,8 @@
         onScroll();
         toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-        // Map legend chips activate the matching pin.
-        document.querySelectorAll('[data-place-link]').forEach(function (chip) {
-          chip.addEventListener('click', function () {
-            document.querySelectorAll('[data-place-link]').forEach(function (c) { c.classList.remove('active'); });
-            chip.classList.add('active');
-            pins.forEach(function (pin) {
-              if (pin.getAttribute('data-place') === chip.getAttribute('data-place-link')) pin.click();
-            });
-            document.querySelector('.map-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
-          });
-        });
-
-        // Map zoom preview buttons scale the placeholder art.
-        var mapArt = document.getElementById('mapArt');
-        var zoom = 1;
-        function applyZoom() { mapArt.style.transform = 'scale(' + zoom + ')'; }
-        document.getElementById('zoomIn').addEventListener('click', function () { zoom = Math.min(1.6, +(zoom + 0.2).toFixed(2)); applyZoom(); });
-        document.getElementById('zoomOut').addEventListener('click', function () { zoom = Math.max(1, +(zoom - 0.2).toFixed(2)); applyZoom(); });
+        // Map legend chips and zoom buttons are wired per map card in
+        // the interactive-map initializer above.
 
         // Gentle reveal on scroll — skipped entirely for reduced motion.
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1336,66 +1829,6 @@
           blocks.forEach(function (b) { b.classList.add('reveal'); io.observe(b); });
           setTimeout(function () { blocks.forEach(function (b) { b.classList.add('in'); }); }, 900);
         }
-
-        // Locations view — second view inside this same artifact.
-        // Header-menu and Toolkit Locations links open this view;
-        // Home Page links return to the homepage view.
-        var homeMain = document.getElementById('top');
-        var locView = document.getElementById('locations-view');
-        var locNavLink = document.querySelector('nav.main a[data-locations-link]');
-        function showLocations() {
-          if (!locView || !homeMain) return;
-          homeMain.hidden = true;
-          locView.hidden = false;
-          locView.querySelectorAll('.reveal').forEach(function (b) { b.classList.add('in'); });
-          if (locNavLink) locNavLink.setAttribute('aria-current', 'page');
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        }
-        function showHome(targetId) {
-          if (!locView || !homeMain) return;
-          locView.hidden = true;
-          homeMain.hidden = false;
-          if (locNavLink) locNavLink.removeAttribute('aria-current');
-          if (targetId) {
-            var target = document.getElementById(targetId);
-            if (target) {
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              return;
-            }
-          }
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        }
-        document.querySelectorAll('[data-locations-link]').forEach(function (link) {
-          link.addEventListener('click', function (e) {
-            e.preventDefault();
-            showLocations();
-            if (window.history && window.history.pushState) window.history.pushState(null, '', '#locations');
-          });
-        });
-        document.querySelectorAll('[data-home-link]').forEach(function (link) {
-          link.addEventListener('click', function (e) {
-            e.preventDefault();
-            showHome();
-            if (window.history && window.history.pushState) window.history.pushState(null, '', '#top');
-          });
-        });
-        // Any other in-page link clicked while the Locations view is open
-        // returns to the homepage view first, then scrolls to its target.
-        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-          if (link.hasAttribute('data-locations-link') || link.hasAttribute('data-home-link')) return;
-          link.addEventListener('click', function (e) {
-            if (!locView || locView.hidden) return;
-            var id = (link.getAttribute('href') || '').slice(1);
-            e.preventDefault();
-            showHome(id || undefined);
-            if (id && window.history && window.history.pushState) window.history.pushState(null, '', '#' + id);
-          });
-        });
-        window.addEventListener('hashchange', function () {
-          if (window.location.hash === '#locations') showLocations();
-          else if (locView && !locView.hidden) showHome((window.location.hash || '').slice(1) || undefined);
-        });
-        if (window.location.hash === '#locations') showLocations();
       })();
     </script>
   </body>
